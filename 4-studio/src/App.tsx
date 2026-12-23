@@ -57,7 +57,7 @@ export default function App() {
           <div className="input-footer"><span>Natural, unstructured input is welcome.</span><span>{clientText.length} characters</span></div>
           <div className="or"><span>OR ADD A VOICE NOTE</span></div>
           <input ref={fileRef} type="file" accept="audio/*" hidden onChange={e => setAudio(e.target.files?.[0] || null)}/>
-          {audio ? <div className="file-chip"><Mic2 size={16}/><span>{audio.name}</span><button onClick={() => {setAudio(null); if(fileRef.current) fileRef.current.value='';}} aria-label="Remove audio"><X size={16}/></button></div> : <button className="upload" onClick={() => fileRef.current?.click()}><UploadCloud size={18}/><span><b>Upload voice message</b><small>Audio file · up to 4 MB</small></span></button>}
+          {audio ? <div className="file-chip"><Mic2 size={16}/><span>{audio.name}</span><button onClick={() => {setAudio(null); if(fileRef.current) fileRef.current.value='';}} aria-label="Remove audio"><X size={16}/></button></div> : <button className="upload" onClick={() => fileRef.current?.click()}><UploadCloud size={18}/><span><b>Upload voice message</b><small>Audio file · up to 3 MB</small></span></button>}
           <button className="generate" onClick={generate} disabled={busy || (!clientText.trim() && !audio)}>{busy ? <><LoaderCircle className="spin" size={17}/> Understanding the request…</> : <><Sparkles size={17}/> Generate development prompt</>}</button>
           {error && <p className="error">{error}</p>}
         </article>
