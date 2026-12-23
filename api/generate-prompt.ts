@@ -33,8 +33,14 @@ ${clientText || '(No written message supplied; interpret the attached audio.)'}`
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 0.45, maxOutputTokens: 8192 } }),
     });
-    const result: any = await response.json();
-    if (!response.ok) return res.status(502).json({ error: result?.error?.message || 'Gemini request failed.' });
+    const rawResult = await response.text();
+    let result: any;
+    try {
+      result = JSON.parse(rawResult);
+    } catch {
+      return res.status(502).json({ error: `Gemini returned a non-JSON response (HTTP ${response.status}). ${rawResult.trim().slice(0, 200) || 'No response body was provided.'}` });
+    }
+    if (!response.ok) return res.status(502).json({ error: result?.error?.message || `Gemini request failed (HTTP ${response.status}).` });
     const prompt = result?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || '').join('').trim();
     if (!prompt) return res.status(502).json({ error: 'Gemini returned an empty prompt.' });
     return res.status(200).json({ prompt });
