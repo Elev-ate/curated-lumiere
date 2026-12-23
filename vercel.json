@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/studio", "destination": "/studio/index.html" }
+    { "source": "/studio", "destination": "/studio/index.html" },
+    { "source": "/ascii-motion", "destination": "/ascii-motion/index.html" }
   ]
 }

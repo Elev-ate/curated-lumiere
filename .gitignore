@@ -5,3 +5,11 @@ dist/
 .env
 .env.*
 .vscode/
+.venv/
+__pycache__/
+*.py[cod]
+4-ascii-converter/tools/ffmpeg
+4-ascii-converter/input/*
+!4-ascii-converter/input/.gitkeep
+4-ascii-converter/output/*
+!4-ascii-converter/output/.gitkeep
