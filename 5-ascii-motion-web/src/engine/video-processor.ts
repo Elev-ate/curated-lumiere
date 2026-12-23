@@ -91,13 +91,12 @@ export async function inspectVideoFile(file: File): Promise<VideoMetadata> {
 }
 
 async function getFFmpeg(): Promise<FFmpeg> {
-  if (!ffmpegInstance) {
-    ffmpegInstance = new FFmpeg();
-  }
+  const instance = ffmpegInstance ?? new FFmpeg();
+  ffmpegInstance = instance;
 
   if (!ffmpegLoadPromise) {
     ffmpegLoadPromise = (async () => {
-      await ffmpegInstance!.load({
+      await instance.load({
         coreURL: await toBlobURL(`${CORE_BASE_URL}/ffmpeg-core.js`, 'text/javascript'),
         wasmURL: await toBlobURL(`${CORE_BASE_URL}/ffmpeg-core.wasm`, 'application/wasm'),
       });
@@ -108,7 +107,7 @@ async function getFFmpeg(): Promise<FFmpeg> {
   }
 
   await ffmpegLoadPromise;
-  return ffmpegInstance;
+  return instance;
 }
 
 function clamp(value: number, min = 0, max = 255): number {
@@ -232,8 +231,10 @@ export async function convertVideoToAscii(
     const metadataReady = waitForMediaEvent(video, 'loadedmetadata');
     video.load();
     await metadataReady;
-    const dataReady = waitForMediaEvent(video, 'loadeddata');
-    await dataReady;
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+      const dataReady = waitForMediaEvent(video, 'loadeddata');
+      await dataReady;
+    }
 
     ffmpeg = await getFFmpeg();
     onUpdate(8, 'Loading the video engine');
@@ -246,7 +247,7 @@ export async function convertVideoToAscii(
 
     const sampleCanvas = document.createElement('canvas');
     const outputCanvas = document.createElement('canvas');
-    const frameCount = Math.max(1, Math.floor(Math.min(metadata.duration, MAX_DURATION_SECONDS) * options.fps));
+    const frameCount = Math.max(1, Math.ceil(Math.min(metadata.duration, MAX_DURATION_SECONDS) * options.fps));
     const jpegQuality = options.quality === 'high' ? 0.9 : 0.78;
 
     for (let index = 0; index < frameCount; index += 1) {

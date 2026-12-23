@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type DragEvent, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
   CheckCircle2,
@@ -58,23 +58,12 @@ function App() {
   const [error, setError] = useState('');
   const [dragActive, setDragActive] = useState(false);
 
-  useEffect(() => {
-    return () => {
-      if (inputUrl) URL.revokeObjectURL(inputUrl);
-    };
-  }, [inputUrl]);
-
-  useEffect(() => {
-    return () => {
-      if (outputUrl) URL.revokeObjectURL(outputUrl);
-    };
-  }, [outputUrl]);
-
   const updateOption = <K extends keyof ConversionOptions>(key: K, value: ConversionOptions[K]) => {
     setOptions((current) => ({ ...current, [key]: value }));
   };
 
   const resetOutput = () => {
+    if (outputUrl) URL.revokeObjectURL(outputUrl);
     setOutputUrl('');
     setProcessingState('idle');
     setProgress(0);
@@ -85,6 +74,7 @@ function App() {
   const chooseFile = async (nextFile?: File) => {
     if (!nextFile) return;
     resetOutput();
+    if (inputUrl) URL.revokeObjectURL(inputUrl);
     setMetadata(null);
     setFile(null);
     setInputUrl('');
@@ -136,7 +126,7 @@ function App() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragActive(false);
     void chooseFile(event.dataTransfer.files?.[0]);
@@ -323,7 +313,7 @@ function App() {
           {error && (
             <div className="error-message" role="alert">
               <span>{error}</span>
-              {processingState === 'error' && <button onClick={() => setProcessingState(file ? 'idle' : 'error')}>Dismiss</button>}
+              {processingState === 'error' && <button onClick={() => { setProcessingState('idle'); setError(''); }}>Dismiss</button>}
             </div>
           )}
 
