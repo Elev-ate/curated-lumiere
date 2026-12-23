@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f3ed" />
+  <meta name="description" content="The Curated Lumière creative workspace." />
+  <title>Workspace — Curated Lumière</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root{font-family:'DM Sans',sans-serif;color:#342f2b;background:#f7f3ed;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(circle at 12% 3%,rgba(224,194,181,.22),transparent 28rem),#f7f3ed}
+    a{color:inherit;text-decoration:none}.shell{width:min(1080px,calc(100% - 48px));margin:auto}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7ded3}
+    .brand{display:flex;align-items:center;gap:12px;color:#655a52;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+    .mark{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f1e2dc;color:#b77d70;font:italic 23px 'Playfair Display',serif}
+    .brand strong{color:#342f2b}.internal{font-size:10px;letter-spacing:.16em;color:#91877e}
+    .hero{padding:86px 0 44px;text-align:center}.eyebrow{font-size:10px;letter-spacing:.2em;color:#b77d70;font-weight:700}
+    h1{font:500 clamp(42px,6vw,68px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:18px 0 14px}
+    h1 em{color:#b77d70}.hero p{max-width:510px;margin:0 auto;color:#81776e;font-size:14px;line-height:1.8}
+    .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px 0 75px}
+    .tool{position:relative;min-height:290px;padding:30px;border:1px solid #e7ded3;border-radius:18px;background:rgba(255,253,250,.88);display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 14px 40px rgba(67,52,41,.035);transition:transform .2s,border-color .2s,box-shadow .2s}
+    .tool:hover{transform:translateY(-4px);border-color:#cda99b;box-shadow:0 18px 45px rgba(67,52,41,.075)}
+    .tool-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#f1e2dc;color:#ad7164;margin-bottom:24px}
+    .tool:nth-child(2) .tool-icon{background:#e9ece3;color:#78836c}
+    .number{font-size:10px;letter-spacing:.16em;color:#b18a7d}.tool h2{font:500 27px 'Playfair Display',Georgia,serif;margin:9px 0}
+    .tool p{font-size:12px;line-height:1.8;color:#898078;max-width:390px;margin:0 0 25px}
+    .launch{margin-top:auto;display:inline-flex;align-items:center;gap:10px;color:#a76659;font-size:11px;font-weight:700;letter-spacing:.04em}
+    .launch span{font-size:17px;transition:transform .2s}.tool:hover .launch span{transform:translateX(4px)}
+    footer{border-top:1px solid #e7ded3;padding:20px 0 28px;display:flex;justify-content:space-between;gap:12px;color:#a39a91;font-size:10px;letter-spacing:.06em}
+    @media(max-width:680px){.shell{width:calc(100% - 32px)}header{height:68px}.internal{font-size:8px}.hero{padding:65px 0 30px}.hero p{font-size:12px}.tools{grid-template-columns:1fr;gap:13px;padding-bottom:45px}.tool{min-height:250px;padding:24px}.tool h2{font-size:24px}footer{font-size:8px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="/" aria-label="Curated Lumière workspace"><span class="mark">L.</span><span>Curated <strong>Lumière</strong></span></a>
+      <span class="internal">ELEVATED WEB SOLUTIONS · INTERNAL WORKSPACE</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+        <h1>Make something<br /><em>beautiful today.</em></h1>
+        <p>Everything you need to shape a client’s idea and turn a little moment into something worth remembering.</p>
+      </section>
+      <section class="tools" aria-label="Creative tools">
+        <a class="tool" href="/studio/" aria-label="Open Prompt Studio">
+          <div class="tool-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/></svg></div>
+          <span class="number">01 / CLIENT BRIEF</span>
+          <h2>Prompt Studio</h2>
+          <p>Turn a client’s WhatsApp message or voice note into a clear, tier-aware development prompt with Gemini.</p>
+          <span class="launch">Open Prompt Studio <span>→</span></span>
+        </a>
+        <a class="tool" href="/ascii-motion/" aria-label="Open ASCII Motion">
+          <div class="tool-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/><path d="M7 2v3m10-3v3"/></svg></div>
+          <span class="number">02 / VIDEO CREATION</span>
+          <h2>ASCII Motion</h2>
+          <p>Transform short videos into colourful, animated ASCII art directly in the browser, with optional original audio.</p>
+          <span class="launch">Open ASCII Motion <span>→</span></span>
+        </a>
+      </section>
+    </main>
+    <footer><span>CURATED LUMIÈRE</span><span>Little moments. Beautifully remembered.</span></footer>
+  </div>
+</body>
+</html>
