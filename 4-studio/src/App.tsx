@@ -19,7 +19,7 @@ export default function App() {
     try {
       let audioBase64: string | undefined;
       if (audio) {
-        if (audio.size > 4 * 1024 * 1024) throw new Error('For this first version, voice notes must be 4 MB or smaller.');
+        if (audio.size > 3 * 1024 * 1024) throw new Error('For this first version, voice notes must be 4 MB or smaller.');
         audioBase64 = await new Promise<string>((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
