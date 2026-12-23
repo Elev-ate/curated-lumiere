@@ -36,7 +36,7 @@ export default function App() {
       try {
         data = JSON.parse(rawResponse);
       } catch {
-        const detail = rawResponse.trim().replace(/\\s+/g, ' ').slice(0, 240);
+        const detail = rawResponse.trim().replace(/\s+/g, ' ').slice(0, 240);
         throw new Error(`The server returned an unreadable response (HTTP ${response.status}). ${detail || 'No response body was provided.'}`);
       }
       if (!response.ok) throw new Error(data.error || `Prompt generation failed (HTTP ${response.status}).`);
