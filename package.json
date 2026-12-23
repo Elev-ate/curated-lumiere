@@ -1,8 +1,7 @@
-
 {
   "name": "curated-lumiere",
   "private": true,
   "scripts": {
-    "build": "cd 3-signature && npm ci && npm run build && cd .. && mkdir -p dist/basic dist/personal && cp '1-basic/Curated Lumiere 1.html' dist/basic/index.html && cp '2-personal/Curated Lumiere 2.html' dist/personal/index.html"
+    "build": "cd 3-signature && npm ci && npm run build && cd ../4-studio && npm install && npm run build && cd .. && mkdir -p dist/basic dist/personal && cp '1-basic/Curated Lumiere 1.html' dist/basic/index.html && cp '2-personal/Curated Lumiere 2.html' dist/personal/index.html"
   }
 }
