@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6A040F">
+  <meta name="description" content="A personal story, made with love.">
+  <title>Curated Lumiere — A little something, made just for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #D5C4A6;
+      --olive: #5C6532;
+      --rose: #C75256;
+      --red: #B01523;
+      --wine: #6A040F;
+      --cream: #F6EFE2;
+      --ink: #3C1015;
+      --muted: #8D7468;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --hand: 'Caveat', cursive;
+      --ease: cubic-bezier(.2,.75,.25,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; overflow-x: clip; }
+    body { margin: 0; background: var(--cream); color: var(--wine); font: 16px/1.65 var(--sans); overflow-x: clip; }
+    body.menu-open { overflow: hidden; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: .98; }
+    h2 { font-size: clamp(3.1rem, 9vw, 7rem); letter-spacing: -.035em; }
+    em { color: var(--red); font-style: italic; }
+    section, footer { position: relative; overflow: hidden; }
+    .section-inner { width: min(1120px, 100%); margin-inline: auto; }
+    .eyebrow { margin: 0 0 18px; color: var(--rose); font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .hand { font: 1.7rem/1.2 var(--hand); }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 12px; padding: 13px 25px; border: 1px solid transparent; border-radius: 100px; background: var(--red); color: var(--cream); font: 600 .88rem var(--sans); text-decoration: none; cursor: pointer; transition: transform .25s var(--ease), background .25s, color .25s, box-shadow .25s; }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #6A040F24; }
+    .button:active { transform: scale(.97); }
+    .button-light { background: var(--cream); color: var(--wine); }
+    .button-olive { background: var(--olive); color: var(--cream); }
+    :focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+
+    /* A quiet progress line gives the long-form story a sense of pace. */
+    #progress { position: fixed; z-index: 30; top: 0; left: 0; width: 100%; height: 3px; background: var(--rose); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+    .menu-button { position: fixed; z-index: 42; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 19px; border: 1px solid #D5C4A6; border-radius: 999px; background: #F6EFE2F2; color: var(--wine); box-shadow: 0 8px 30px #3C10151C; cursor: pointer; font-size: .78rem; font-weight: 700; backdrop-filter: blur(14px); }
+    .menu-lines { display: grid; gap: 4px; width: 16px; }
+    .menu-lines i { display: block; height: 1px; background: currentColor; transition: transform .25s; }
+    .menu-open .menu-lines i:first-child { transform: translateY(2.5px) rotate(45deg); }
+    .menu-open .menu-lines i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
+    nav { position: fixed; z-index: 40; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 40px 24px; background: var(--wine); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s, visibility .35s, transform .35s var(--ease); }
+    nav.open { opacity: 1; visibility: visible; transform: none; }
+    nav .nav-label { margin-bottom: 20px; color: var(--sand); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    nav a { color: var(--cream); font: italic clamp(2.2rem, 7vw, 4.2rem)/1.12 var(--serif); text-decoration: none; transition: color .2s, transform .2s; }
+    nav a:hover { color: var(--sand); transform: translateX(5px); }
+
+    /* Hero */
+    #hero { min-height: 94svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; padding: clamp(90px, 13svh, 150px) 22px max(260px, 41svh); background: linear-gradient(145deg, #E8D9C0, var(--sand)); text-align: center; }
+    #hero::before { position: absolute; top: 10%; left: 50%; width: min(80vw, 760px); aspect-ratio: 1; border: 1px solid #6A040F18; border-radius: 50%; content: ''; transform: translateX(-50%); }
+    #hero .hand { z-index: 1; margin: 0; color: var(--olive); }
+    #hero h1 { z-index: 1; max-width: 100%; margin: 0; font-size: clamp(5rem, 19vw, 13rem); letter-spacing: -.06em; overflow-wrap: anywhere; }
+    #hero h1 span { display: inline-block; }
+    #hero .hero-message { z-index: 1; max-width: 370px; margin: 0; color: #54383A; font-size: .94rem; }
+    #bouquet { position: absolute; z-index: 0; bottom: -8px; left: 0; width: 100%; height: max(260px, 42svh); overflow: visible; }
+    .tulip-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5.5s ease-in-out infinite alternate; }
+    @keyframes sway { from { rotate: -2.2deg; } to { rotate: 2.2deg; } }
+
+    /* Interstitial ribbon */
+    .ribbon { position: relative; z-index: 2; padding: 13px 0; overflow: hidden; background: var(--olive); color: var(--cream); white-space: nowrap; transform: rotate(-1.5deg) scale(1.02); }
+    .ribbon-track { display: inline-block; min-width: max-content; animation: ribbonMove 32s linear infinite; font: italic 1.55rem/1.3 var(--serif); }
+    .ribbon-track span { padding-right: 28px; }
+    @keyframes ribbonMove { to { transform: translateX(-50%); } }
+
+    /* Timeline */
+    #story { padding: clamp(90px, 12vw, 150px) 24px 110px; background: var(--olive); color: var(--cream); }
+    #story em { color: var(--sand); }
+    #story .story-heading { display: grid; grid-template-columns: 1fr minmax(180px, 300px); align-items: end; gap: 28px; }
+    #story .story-aside { max-width: 260px; margin: 0 0 10px; color: #F6EFE2B8; font-size: .86rem; }
+    .timeline { position: relative; width: min(760px, 100%); margin: 70px auto 0; padding-left: 70px; }
+    .timeline::before { position: absolute; top: 5px; bottom: 5px; left: 20px; width: 1px; background: #D5C4A67A; content: ''; }
+    .event { position: relative; padding: 0 0 58px; opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .event:last-child { padding-bottom: 0; }
+    .event.visible { opacity: 1; transform: none; }
+    .event::before { position: absolute; top: 4px; left: -56px; width: 13px; height: 13px; border: 1px solid var(--sand); border-radius: 50%; background: var(--olive); box-shadow: 0 0 0 6px #D5C4A620; content: ''; }
+    .event small { color: var(--sand); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .event h3 { margin: 8px 0 9px; font-size: clamp(2.1rem, 5vw, 3.5rem); }
+    .event p { max-width: 520px; margin: 0; color: #F6EFE2C9; font-size: .9rem; }
+
+    /* Tier 1 keepsakes: personal words presented as a compact note grid. */
+    #keepsakes { padding: clamp(88px, 12vw, 140px) 24px; background: var(--cream); }
+    #keepsakes .keepsake-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+    #keepsakes .keepsake-head h2 { max-width: 700px; margin: 0; }
+    #keepsakes .keepsake-intro { width: min(250px, 32%); margin: 0 0 7px; color: var(--muted); font-size: .86rem; }
+    .note-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .note-card { position: relative; grid-column: span 2; display: flex; min-height: 220px; flex-direction: column; justify-content: space-between; padding: 25px 24px 22px; overflow: hidden; border: 1px solid #6A040F14; background: #EFE4D2; color: var(--wine); transition: transform .35s var(--ease), box-shadow .35s; }
+    .note-card:nth-child(2), .note-card:nth-child(5) { background: #E7E5D5; }
+    .note-card:nth-child(3), .note-card:nth-child(6) { background: #EEDADB; }
+    .note-card:nth-child(4) { grid-column: 2 / span 2; }
+    .note-card:hover { z-index: 1; transform: translateY(-6px) rotate(-.5deg); box-shadow: 0 18px 35px #3C101512; }
+    .note-card::after { position: absolute; right: -28px; bottom: -43px; width: 125px; height: 125px; border: 1px solid #6A040F20; border-radius: 50%; content: ''; }
+    .note-number { color: #8D7468; font-size: .66rem; font-weight: 700; letter-spacing: .15em; }
+    .note-text { position: relative; z-index: 1; max-width: 270px; margin: 30px 0 0; font: italic clamp(1.55rem, 2.8vw, 2.25rem)/1.08 var(--serif); }
+    .note-flower { position: absolute; right: 21px; bottom: 18px; width: 25px; height: 25px; color: var(--rose); opacity: .8; }
+
+    /* Personal letter */
+    #letter { padding: clamp(90px, 12vw, 145px) 24px; background: var(--wine); color: var(--cream); }
+    #letter::before { position: absolute; top: 50%; left: 50%; width: min(92vw, 900px); aspect-ratio: 1.5; border: 1px solid #D5C4A626; border-radius: 50%; content: ''; transform: translate(-50%, -50%); }
+    #letter em { color: var(--sand); }
+    #letter .letter-heading { position: relative; z-index: 1; max-width: 850px; margin: 0 auto; text-align: center; }
+    #letter .paper { position: relative; z-index: 1; width: min(620px, 100%); margin: 48px auto 0; padding: 45px clamp(26px, 6vw, 62px); border: 1px solid #D5C4A680; background: linear-gradient(135deg, #FBF6EB, #F1E6D4); color: var(--wine); box-shadow: 0 30px 80px #21000666; transform: rotate(-.7deg); font: 1.55rem/1.45 var(--hand); }
+    #letter .paper::before { position: absolute; inset: 9px; border: 1px solid #D5C4A655; content: ''; pointer-events: none; }
+    #letter .paper p { position: relative; margin: 0 0 16px; }
+    #letter .paper p:last-child { margin-bottom: 0; }
+
+    /* Closing question */
+    #ask { min-height: 90svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 105px 24px; background: var(--red); color: var(--cream); text-align: center; }
+    #ask::before, #ask::after { position: absolute; width: min(55vw, 460px); aspect-ratio: 1; border: 1px solid #F6EFE226; border-radius: 50%; content: ''; pointer-events: none; }
+    #ask::before { top: -30%; left: -20%; }
+    #ask::after { right: -22%; bottom: -34%; }
+    #ask .question-wrap { position: relative; z-index: 1; width: min(760px, 100%); }
+    #ask em { color: var(--sand); }
+    #ask .question { max-width: 620px; margin: 26px auto 30px; font: italic clamp(2rem, 5.5vw, 3.65rem)/1.13 var(--serif); }
+    #ask .answers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    #ask .answer-message { min-height: 1.6em; margin: 26px 0 0; color: var(--sand); font: 1.8rem var(--hand); }
+
+    /* Final service invitation */
+    #create { padding: clamp(90px, 12vw, 140px) 24px 100px; background: var(--sand); text-align: center; }
+    #create .create-inner { width: min(760px, 100%); margin: auto; }
+    #create h2 { margin-bottom: 20px; }
+    #create h2 em { color: var(--red); }
+    #create .create-copy { max-width: 390px; margin: 0 auto 28px; color: #5E4841; font-size: .9rem; }
+    #create .price { margin: 14px 0 28px; color: var(--wine); font: italic 1.35rem var(--serif); }
+    #create .share-status { min-height: 1.5em; margin: 13px 0 0; color: var(--olive); font-size: .78rem; }
+    footer { padding: 34px 24px 100px; background: var(--wine); color: var(--cream); text-align: center; }
+    footer p { margin: 0 0 12px; color: #F6EFE2B8; font-size: .82rem; }
+    footer h2 { margin: 0 0 15px; font-size: clamp(2.5rem, 7vw, 4.5rem); }
+    footer h2 em { color: var(--sand); }
+    footer a { color: var(--sand); font-size: .8rem; text-underline-offset: 4px; }
+
+    .petal { position: fixed; z-index: 55; top: -24px; width: 12px; height: 18px; border-radius: 80% 0 80% 0; background: var(--rose); pointer-events: none; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 700px) {
+      h2 { font-size: clamp(3rem, 14vw, 5.4rem); }
+      #hero { min-height: 88svh; padding-top: 13svh; padding-bottom: max(230px, 35svh); }
+      #hero h1 { font-size: clamp(4.6rem, 22vw, 8rem); }
+      #hero .hero-message { max-width: 310px; font-size: .85rem; }
+      #bouquet { height: max(230px, 36svh); }
+      #story .story-heading { grid-template-columns: 1fr; gap: 12px; }
+      #story .story-aside { max-width: 320px; margin: 0; }
+      .timeline { margin-top: 52px; padding-left: 48px; }
+      .timeline::before { left: 11px; }
+      .event::before { left: -43px; }
+      .event { padding-bottom: 45px; }
+      #keepsakes .keepsake-head { display: block; margin-bottom: 34px; }
+      #keepsakes .keepsake-intro { width: auto; max-width: 300px; margin-top: 16px; }
+      .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .note-card, .note-card:nth-child(4) { grid-column: auto; min-height: 190px; padding: 20px 17px; }
+      .note-card:nth-child(5):last-child { grid-column: 1 / -1; min-height: 150px; }
+      .note-text { font-size: clamp(1.4rem, 5.3vw, 1.9rem); }
+      #letter .paper { margin-top: 35px; padding: 35px 24px; font-size: 1.42rem; }
+      #ask { min-height: 78svh; }
+      #create { padding-bottom: 85px; }
+    }
+    @media (max-width: 380px) {
+      .note-card, .note-card:nth-child(4) { min-height: 175px; padding: 17px 14px; }
+      .note-text { font-size: 1.35rem; }
+      .button { padding-inline: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal, .event { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+
+  <section id="hero" aria-label="The beginning">
+    <p class="hand">To my favourite person</p>
+    <h1></h1>
+    <p class="hero-message" data-k="heroMessage"></p>
+    <svg id="bouquet" aria-hidden="true"></svg>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-track"></div></div>
+
+  <section id="story">
+    <div class="section-inner">
+      <div class="story-heading reveal">
+        <div>
+          <p class="eyebrow" style="color:var(--sand)">A little look back</p>
+          <h2>Three years,<br><em>five chapters.</em></h2>
+        </div>
+        <p class="story-aside">Some days become memories before we even realise how much they mean.</p>
+      </div>
+      <div class="timeline" aria-label="Our story timeline"></div>
+    </div>
+  </section>
+
+  <section id="keepsakes">
+    <div class="section-inner">
+      <div class="keepsake-head reveal">
+        <div>
+          <p class="eyebrow">The little things</p>
+          <h2>All the reasons<br><em>it’s you.</em></h2>
+        </div>
+        <p class="keepsake-intro">Not grand gestures. Just the small things that somehow mean everything.</p>
+      </div>
+      <div class="note-grid" aria-label="A few things I love about you"></div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="section-inner">
+      <div class="letter-heading reveal">
+        <p class="eyebrow" style="color:var(--sand)">From my heart</p>
+        <h2>Something I’ve been <em>meaning to say.</em></h2>
+      </div>
+      <div class="paper"></div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="question-wrap reveal">
+      <p class="eyebrow" style="color:var(--sand)">Before you go</p>
+      <h2>One last <em>question.</em></h2>
+      <p class="question">Will you keep making beautiful memories with me?</p>
+      <div class="answers">
+        <button class="button button-light answer" type="button">Always</button>
+        <button class="button button-light answer" type="button">Of course</button>
+      </div>
+      <p class="answer-message" id="answerMessage" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="create">
+    <div class="create-inner reveal">
+      <p class="eyebrow">A story worth keeping</p>
+      <h2>Someone you love<br><em>deserves this.</em></h2>
+      <p class="create-copy">A little corner of the internet that belongs only to your story. Thoughtful, personal, and made to be remembered.</p>
+      <a class="button button-olive order" href="#">Create your own website <span aria-hidden="true">↗</span></a>
+      <p class="price">Starting at just ₹143</p>
+      <button class="button" id="share" type="button">Share this story <span aria-hidden="true">↗</span></button>
+      <p class="share-status" id="shareStatus" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with love, just for you.</p>
+    <h2>Curated <em>Lumiere</em></h2>
+    <p data-k="tagline"></p>
+    <a class="order" href="#">Create your own experience</a>
+  </footer>
+
+  <button class="menu-button" id="menu" type="button" aria-expanded="false" aria-controls="siteNav">
+    <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+    <span class="menu-text">Menu</span>
+  </button>
+  <nav id="siteNav" aria-label="Page navigation">
+    <p class="nav-label">A story in little chapters</p>
+    <a href="#hero">Beginning</a>
+    <a href="#story">Our story</a>
+    <a href="#keepsakes">The little things</a>
+    <a href="#letter">Love letter</a>
+    <a href="#ask">Forever</a>
+  </nav>
+
+  <script>
+    // EDIT FOR EACH CUSTOMER
+    const X = {
+      recipient: "Ananya",
+      tagline: "Little moments. Beautifully remembered.",
+      heroMessage: "Every beautiful story has a favourite chapter. Mine began with you.",
+      timeline: [
+        ["12 March 2023", "The day we met", "One ordinary afternoon that stopped being ordinary."],
+        ["15 March 2023", "Our first conversation", "We meant to talk for five minutes."],
+        ["2 April 2023", "The first date", "The coffee went cold. Neither of us noticed."],
+        ["20 January 2025", "Our favourite adventure", "Wrong turn, best view."],
+        ["Today", "Still choosing you", "And tomorrow too."]
+      ],
+      letter: [
+        "My dearest Ananya,",
+        "Three years ago, I had no idea that one ordinary meeting would turn into something so extraordinary.",
+        "Somehow, you became my favourite notification, my safest place, my happiest distraction and the person I want to tell everything to.",
+        "I love the little things. The random conversations, the silly jokes, the unexpected memories and even the moments when we do absolutely nothing.",
+        "If I could relive a thousand moments, I would still choose the ones that brought me closer to you.",
+        "Thank you for being my favourite part of this story.",
+        "And here’s to all the chapters we haven’t written yet.",
+        "Forever yours,<br>Aarav."
+      ],
+      notes: [
+        "You make ordinary days extraordinary.",
+        "You’re my favourite hello.",
+        "Every moment with you is a memory.",
+        "You make my world brighter.",
+        "I still get butterflies."
+      ],
+      finalMessage: "Then it’s settled. Every chapter, with you.",
+      orderUrl: "",
+      shareUrl: ""
+    };
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Fill the customer-specific copy.
+    $$('[data-k]').forEach(el => { el.textContent = X[el.dataset.k] || ''; });
+    $('h1').innerHTML = [...X.recipient].map(char => `<span>${escapeHTML(char)}</span>`).join('');
+    $('.ribbon-track').innerHTML = Array.from({ length: 2 }, () => `<span>${escapeHTML(X.recipient)}, still my favourite chapter&nbsp; · &nbsp;</span>`).join('').repeat(3);
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    // The same tulip illustration is used in the hero and the timeline details.
+    const flowerHead = index => {
+      const fills = ['#B01523', '#C75256', '#8D2630'];
+      const fill = fills[index % fills.length];
+      return `<path fill="#6A040F" d="M-22-18C-24-48-10-66 0-70C10-66 24-48 22-18Z"/>
+        <path fill="${fill}" d="M0 8C-24 8-34-14-30-38C-29-52-24-60-20-64C-6-52 8-30 10-8C10 3 6 8 0 8Z"/>
+        <path fill="${fill}" d="M0 8C24 8 34-14 30-38C29-52 24-60 20-64C6-52-8-30-10-8C-10 3-6 8 0 8Z"/>
+        <path fill="#D96C6C" d="M0 9C-17 8-22-10-18-28C-14-44-6-54 1-60C12-50 20-34 19-18C18 0 11 9 0 9Z" opacity=".42"/>
+        <path fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" d="M-9-4C-13-20-8-37-1-47"/>`;
+    };
+    const tulip = index => `<path d="M0 6C7 55-6 105 1 165" stroke="#66732F" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <path fill="#7C8950" d="M1 162C-34 140-52 96-44 44C-22 76-4 112 2 148Z"/>
+      <path fill="#53632E" d="M1 165C28 148 44 118 40 80C20 100 6 130 0 152Z"/>${flowerHead(index)}`;
+
+    function drawBouquet() {
+      const svg = $('#bouquet');
+      const width = svg.clientWidth;
+      const height = svg.clientHeight;
+      if (!width || !height) return;
+      const count = Math.max(7, Math.round(width / 76));
+      const heights = [.24, .08, .31, .12, .23, .04, .34];
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.innerHTML = Array.from({ length: count }, (_, index) => {
+        const top = 8 + height * heights[index % heights.length];
+        const scale = (height - top) / 230;
+        const x = width * (.06 + .88 * index / (count - 1));
+        return `<g transform="translate(${x} ${top + 70 * scale}) scale(${scale})"><g class="tulip-sway" style="animation-delay:-${index % 7}s">${tulip(index % 3)}</g></g>`;
+      }).join('');
+    }
+    let bouquetWidth = 0;
+    let bouquetHeight = 0;
+    const resizeBouquet = new ResizeObserver(() => {
+      const svg = $('#bouquet');
+      if (svg.clientWidth !== bouquetWidth || Math.abs(svg.clientHeight - bouquetHeight) > 40) {
+        bouquetWidth = svg.clientWidth;
+        bouquetHeight = svg.clientHeight;
+        drawBouquet();
+      }
+    });
+    resizeBouquet.observe($('#bouquet'));
+
+    // Build the story timeline from the customer data.
+    X.timeline.forEach(([date, title, copy], index) => {
+      const event = document.createElement('article');
+      event.className = 'event';
+      event.innerHTML = `<small>${escapeHTML(date)}</small><h3>${escapeHTML(title)}</h3><p>${escapeHTML(copy)}</p>`;
+      $('.timeline').append(event);
+    });
+
+    // Turn the personal notes into a tidy keepsake grid.
+    const flowerMark = `<svg class="note-flower" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 0C-16-18-4-23 0-8C4-23 16-18 0 0C18-12 21 0 5 2C20 9 12 19 0 6C-12 19-20 9-5 2C-21 0-18-12 0 0Z" fill="currentColor"/><path d="M0 5v15" stroke="#5C6532" stroke-width="1.5"/></svg>`;
+    X.notes.forEach((note, index) => {
+      const card = document.createElement('article');
+      card.className = 'note-card reveal';
+      card.innerHTML = `<span class="note-number">A LITTLE THING · ${String(index + 1).padStart(2, '0')}</span><p class="note-text">${escapeHTML(note)}</p>${flowerMark}`;
+      $('.note-grid').append(card);
+    });
+
+    // Personal letter on softly ruled paper.
+    $('.paper').innerHTML = X.letter.map(line => `<p>${line}</p>`).join('');
+
+    // Subtle reveal on scroll; no animation library required.
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -35px 0px' });
+    $$('.reveal, .event').forEach(element => revealObserver.observe(element));
+
+    // Progress indicator.
+    let scrollQueued = false;
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      $('#progress').style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      scrollQueued = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!scrollQueued) {
+        scrollQueued = true;
+        requestAnimationFrame(updateProgress);
+      }
+    }, { passive: true });
+    updateProgress();
+
+    // A small celebratory petal fall for the closing answer.
+    function petals(amount = 28) {
+      if (reducedMotion) return;
+      const colours = ['#D5C4A6', '#C75256', '#F6EFE2', '#B01523'];
+      for (let index = 0; index < amount; index++) {
+        const petal = document.createElement('i');
+        petal.className = 'petal';
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.background = colours[index % colours.length];
+        document.body.append(petal);
+        const duration = 2600 + Math.random() * 2200;
+        petal.animate([
+          { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 0 },
+          { opacity: 1, offset: .12 },
+          { transform: `translate3d(${(Math.random() - .5) * 180}px, ${window.innerHeight + 80}px, 0) rotate(${Math.random() * 620}deg)`, opacity: 0 }
+        ], { duration, delay: Math.random() * 900, easing: 'cubic-bezier(.2,.6,.5,1)' }).onfinish = () => petal.remove();
+      }
+    }
+
+    $$('.answer').forEach(button => button.addEventListener('click', () => {
+      $('#answerMessage').textContent = X.finalMessage;
+      petals(42);
+    }));
+
+    // Simple, accessible navigation.
+    const menu = $('#menu');
+    const nav = $('#siteNav');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      $('.menu-text').textContent = open ? 'Close' : 'Menu';
+    }
+    menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    $$('nav a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') setMenu(false);
+    });
+
+    // Optional customer order link; keep the template usable before a URL is supplied.
+    $$('.order').forEach(link => {
+      if (X.orderUrl) {
+        link.href = X.orderUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      } else {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          $('#shareStatus').textContent = 'The order link will be added here soon.';
+          $('#create').scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+    });
+
+    // Native share where available, clipboard fallback elsewhere.
+    $('#share').addEventListener('click', async () => {
+      const url = X.shareUrl || window.location.href;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'A little something, made just for you', url });
+          $('#shareStatus').textContent = 'Ready to share a little love.';
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          $('#shareStatus').textContent = 'Link copied. Send it to someone special.';
+        } else {
+          $('#shareStatus').textContent = url;
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') $('#shareStatus').textContent = 'Copy this link: ' + url;
+      }
+    });
+  </script>
+</body>
+</html>

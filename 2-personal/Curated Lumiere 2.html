@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Curated Lumiere</title>
+<meta name="claude:search" content="An interactive anniversary website demo: an envelope, a tulip timeline, a sliding photo album, a love letter, a tulip garden and a heart cake. Red, olive and cream.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;700&family=Caveat&display=swap" rel="stylesheet">
+<style>
+:root{--t:#D5C4A6;--g:#5C6532;--r:#C75256;--w:#B01523;--d:#6A040F;--c:#F6EFE2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--c);color:var(--d);font:16px/1.6 'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;line-height:.98}h2{font-size:clamp(3rem,13vw,7rem)}em{font-style:italic;color:var(--w)}
+section,footer{position:relative;padding:90px 24px;overflow:hidden}
+.sc{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+button,.btn{font:700 15px 'DM Sans';min-height:48px;padding:13px 26px;border:0;border-radius:40px;background:var(--w);color:var(--c);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s}button:active{transform:scale(.95)}
+.hand{font:1.7rem/1.3 'Caveat',cursive}
+.dark{background:var(--d);color:var(--c)}.dark em{color:var(--t)}
+#open{background:var(--d);color:var(--c)}
+.env{position:relative;width:min(320px,80vw,60vh);aspect-ratio:3/2;margin-top:110px;perspective:900px}
+.env i{position:absolute;inset:0;font-style:normal}.eb{background:#8d0f1b}
+.note{inset:10px!important;background:var(--c);color:var(--d);border:5px double var(--t);text-align:center;padding-top:16px;font:400 1.9rem/1 'Instrument Serif';z-index:1}
+.ef{background:var(--w);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.fl{background:var(--r);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;z-index:3}
+.seal{position:absolute;left:calc(50% - 25px);top:46%;width:50px;height:50px;border-radius:50%;background:var(--t);z-index:4;display:grid;place-items:center;font:italic 1.6rem 'Instrument Serif';color:var(--d)}
+#hero{background:var(--t);justify-content:flex-start;padding-top:12svh;padding-bottom:max(260px,42svh)}#hero h1{font-size:clamp(4.2rem,21vw,12rem)}#hero span{display:inline-block}
+#bouquet{position:absolute;bottom:-10px;left:0;width:100%;height:max(260px,42svh)}
+.t{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.tape{background:var(--g);color:var(--c);white-space:nowrap;overflow:hidden;padding:10px 0;font:italic 1.7rem 'Instrument Serif';rotate:-2deg;scale:1.05;position:relative;z-index:2}.tape div{display:inline-block;animation:run 22s linear infinite}@keyframes run{to{translate:-50% 0}}
+#story{background:var(--g);color:var(--c)}#story em{color:var(--t)}
+.line{position:relative;margin:60px auto 0;max-width:560px;padding-left:56px}
+#stem{position:absolute;left:18px;top:0;width:3px;height:100%;background:var(--t);transform-origin:top}
+.ev{position:relative;padding-bottom:70px}.ev svg{position:absolute;left:-60px;top:0;width:45px;height:65px}
+.ev small{font-weight:700;color:var(--t)}.ev h3{font-size:2.8rem;margin:6px 0}
+#album{padding:0;background:var(--c)}.pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:60px 0}.pin h2,.pin>p{padding:0 24px}
+.track{display:flex;gap:26px;padding:20px 24px 44px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 24px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--r) transparent;cursor:grab}.track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.track img{-webkit-user-drag:none}
+.ph{width:min(68vw,320px);background:#fffaf0;color:var(--d);padding:12px 12px 6px;border-radius:2px;box-shadow:0 18px 35px #6a040f33;flex:none;scroll-snap-align:start;rotate:-3deg}.ph:nth-child(even){rotate:3deg}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.paper{max-width:560px;margin:50px auto 0;background:var(--c);color:var(--d);padding:44px 28px;rotate:-1deg;font:1.55rem/1.45 'Caveat';box-shadow:0 30px 60px #0006;background-image:repeating-linear-gradient(transparent 0 35px,#d5c4a655 35px 36px)}.paper p{margin-bottom:18px}
+#garden{display:block;width:100%;height:55svh;min-height:340px;border-radius:0;background:var(--t);padding:0;position:relative;margin-top:30px}
+#garden svg{position:absolute;bottom:0;width:60px;translate:-50% 0;pointer-events:none}
+#cake{width:min(380px,100%);overflow:visible}.h{cursor:pointer;transition:scale .2s;transform-box:fill-box;transform-origin:center}.h.on{scale:1.3}
+#flame{transform-box:fill-box;transform-origin:bottom;animation:flick .5s infinite alternate}@keyframes flick{to{scale:.85 1.12}}
+.big{font:italic clamp(2rem,8vw,3rem)/1.15 'Instrument Serif';max-width:560px;min-height:2.4em}
+#ask{background:var(--w);color:var(--c)}#ask em{color:var(--t)}#ask button{background:var(--c);color:var(--d);margin:5px}
+.fall{position:fixed;top:-30px;width:16px;height:22px;border-radius:80% 0;background:var(--r);pointer-events:none;z-index:9}
+#bar{position:fixed;top:0;left:0;width:100%;height:4px;background:var(--r);transform:scaleX(0);transform-origin:left;z-index:10}
+.fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:11;background:var(--c);color:var(--d);box-shadow:0 5px 18px #0004;padding:10px 18px}
+nav{position:fixed;inset:0;background:var(--d);z-index:10;display:none;flex-direction:column;justify-content:center;align-items:center;gap:14px}nav.o{display:flex}nav a{color:var(--c);font:italic 2.6rem 'Instrument Serif';text-decoration:none}
+.line:before{content:"";position:absolute;left:18px;top:0;width:3px;height:100%;background:#ffffff2e}
+#stem{transform:scaleY(0)}#tip{position:absolute;left:11px;top:-8px;width:17px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px #d5c4a655,0 0 18px var(--t);z-index:2}
+.ev svg{opacity:.3;scale:.7;transition:opacity .4s,scale .5s cubic-bezier(.3,1.8,.5,1)}.ev.lit svg{opacity:1;scale:1}
+#garden{height:380px;background:linear-gradient(#eadfc8,#d5c4a6 80%,#5a2d1c 80%,#3b1a10);cursor:pointer}#garden svg{bottom:12%;width:auto}#plant{margin:6px 0 16px}
+.h path{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{scale:1.15}}
+#surpriseLetter{margin:auto;width:100%;height:100%;max-width:100%;max-height:100%;border:0;background:#3d0208f2;overflow:hidden;padding:64px 20px}#surpriseLetter[open]{display:flex;align-items:center;justify-content:center}
+#sheet{position:relative;z-index:2;width:min(440px,100%);max-height:100%;overflow:auto;background:var(--c);color:var(--d);padding:32px 24px;text-align:center;font:1.6rem/1.4 'Caveat',cursive;border:8px double var(--t)}
+#sheet h3{font-size:2.8rem;margin-bottom:14px}#sheet p{margin-bottom:12px;animation:ink 1.1s ease both}#sheet button{animation:ink .6s 3.6s both}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.pop{position:absolute;pointer-events:none;z-index:3}
+html{overflow-x:clip}.h:focus:not(:focus-visible),#candle:focus:not(:focus-visible){outline:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="bar"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="p0" x2="0" y2="1"><stop stop-color="#e2404b"/><stop offset=".6" stop-color="#B01523"/><stop offset="1" stop-color="#6A040F"/></linearGradient>
+<linearGradient id="p1" x2="0" y2="1"><stop stop-color="#ee9a96"/><stop offset=".6" stop-color="#C75256"/><stop offset="1" stop-color="#8d2630"/></linearGradient>
+<linearGradient id="p2" x2="0" y2="1"><stop stop-color="#a31526"/><stop offset="1" stop-color="#45020a"/></linearGradient>
+<linearGradient id="lf"><stop stop-color="#3f4a1f"/><stop offset=".55" stop-color="#8a9650"/><stop offset="1" stop-color="#4d5728"/></linearGradient></defs></svg>
+
+<section id="open" class="sc"><p class="hand">A little something, made just for you</p>
+<div class="env"><i class="eb"></i><i class="note"></i><i class="ef"></i><i class="fl"></i><span class="seal">L</span></div>
+<p><span data-k="recipient"></span>, someone has a surprise waiting.</p><button id="go">Open your letter</button></section>
+
+<dialog id="surpriseLetter" aria-label="Your letter"><div id="sheet"><h3></h3><div></div><button id="cont">Continue our story</button></div></dialog>
+<section id="hero" class="sc"><p class="hand">To my favourite person</p><h1></h1><p data-k="heroMessage" style="max-width:340px"></p><svg id="bouquet"></svg></section>
+<div class="tape" aria-hidden="true"><div></div></div>
+
+<section id="story"><h2>Three years,<br><em>five chapters.</em></h2><div class="line"><b id="stem"></b><i id="tip"></i></div></section>
+
+<section id="album"><div class="pin"><h2>The <em>album</em></h2><p>Swipe or drag to see more. Tap a frame to try your own photo. It stays on your device.</p><div class="track"></div></div><input type="file" id="file" accept="image/*" hidden></section>
+
+<section id="letter" class="dark"><h2>Something I’ve been <em>meaning to say</em></h2><div class="paper"></div></section>
+
+<section id="grow" style="padding:90px 0 0;text-align:center"><h2>Plant her<br><em>a tulip</em></h2><p><b id="n">0</b> tulips planted</p><button id="plant">Plant a tulip</button><p class="hand" id="gm">Press the button, or tap anywhere in the garden.</p><button id="garden" aria-label="Plant a tulip in the garden"></button></section>
+
+<section id="surprise" class="sc dark"><h2>Make a <em>wish</em></h2><p>Tap the hearts for little notes. Then tap the flame.</p><svg id="cake" viewBox="0 0 300 300" role="img" aria-label="Heart cake with a candle"></svg><p class="big" id="msg" aria-live="polite"></p></section>
+
+<section id="ask" class="sc"><h2>One last <em>question</em></h2><p class="big">Will you keep making beautiful memories with me?</p><div><button class="yes">Always</button><button class="yes">Of course</button></div><p class="big" id="fm" aria-live="polite"></p></section>
+
+<section class="sc" style="background:var(--t)"><h2>Someone you love<br><em>deserves this.</em></h2><p style="max-width:320px">A little corner of the internet that belongs only to your story.</p><a class="btn order">Create your own website</a><p>Starting at just ₹143</p><button id="share" style="background:var(--g)">Share this story</button><p id="st" aria-live="polite"></p></section>
+<footer class="dark" style="text-align:center;padding-bottom:120px"><p>Made with love, just for you.</p><h2>Curated <em>Lumiere</em></h2><p data-k="tagline"></p><a class="order" style="color:var(--t)">Create your own experience</a></footer>
+<button class="fab" id="mus" style="left:14px">Play music</button><button class="fab" id="menu" style="right:14px">Menu</button>
+<nav><a href="#open">Beginning</a><a href="#story">Our story</a><a href="#album">Memories</a><a href="#letter">Love letter</a><a href="#surprise">Surprise</a><a href="#ask">Forever</a></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// EDIT FOR EACH CUSTOMER
+const X={recipient:"Ananya",tagline:"Little moments. Beautifully remembered.",heroMessage:"Every beautiful story has a favourite chapter. Mine began with you.",
+timeline:[["12 March 2023","The day we met","One ordinary afternoon that stopped being ordinary."],["15 March 2023","Our first conversation","We meant to talk for five minutes."],["2 April 2023","The first date","The coffee went cold. Neither of us noticed."],["20 January 2025","Our favourite adventure","Wrong turn, best view."],["Today","Still choosing you","And tomorrow too."]],
+letter:["My dearest Ananya,","Three years ago, I had no idea that one ordinary meeting would turn into something so extraordinary.","Somehow, you became my favourite notification, my safest place, my happiest distraction and the person I want to tell everything to.","I love the little things. The random conversations, the silly jokes, the unexpected memories and even the moments when we do absolutely nothing.","If I could relive a thousand moments, I would still choose the ones that brought me closer to you.","Thank you for being my favourite part of this story.","And here’s to all the chapters we haven’t written yet.","Forever yours,<br>Aarav."],
+photos:["That first coffee","Golden hour","Rainy walk","Our hill","Late night talks","Home"], // or ["caption","photo URL or data URI"]
+notes:["You make ordinary days extraordinary.","You’re my favourite hello.","Every moment with you is a memory.","You make my world brighter.","I still get butterflies."],
+openingNote:["Happy anniversary, my love.","I made this little world to remind you how much you mean to me.","Take your time. Every corner holds something for you.","Yours, always."],
+wish:"If I had to choose again, in every lifetime, I’d still choose you.",finalMessage:"Then it’s settled. Every chapter, with you.",musicUrl:"",orderUrl:"",shareUrl:""};
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches,G=window.gsap;
+all('[data-k]').forEach(e=>e.textContent=X[e.dataset.k]);
+$('h1').innerHTML=[...X.recipient].map(c=>`<span>${c}</span>`).join('');
+$('.tape div').textContent=(X.recipient+', still my favourite chapter  ·  ').repeat(12);
+const head=i=>{const f=`url(#p${i})`,e='stroke="#4a020a" stroke-opacity=".35" stroke-width=".8"';return `<path fill="url(#p2)" d="M-22-18C-24-48-10-66 0-70C10-66 24-48 22-18Z"/><path fill="${f}" ${e} d="M0 8C-24 8-34-14-30-38C-29-52-24-60-20-64C-6-52 8-30 10-8C10 3 6 8 0 8Z"/><path fill="${f}" ${e} d="M0 8C24 8 34-14 30-38C29-52 24-60 20-64C6-52-8-30-10-8C-10 3-6 8 0 8Z"/><path fill="${f}" ${e} d="M0 9C-17 8-22-10-18-28C-14-44-6-54 1-60C12-50 20-34 19-18C18 0 11 9 0 9Z"/><path fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" d="M-9-4C-13-20-8-37-1-47"/>`};
+const tulip=i=>`<path d="M0 6C7 55-6 105 1 165" stroke="#66732f" stroke-width="5.5" fill="none" stroke-linecap="round"/><path fill="url(#lf)" d="M1 162C-34 140-52 96-44 44C-22 76-4 112 2 148Z"/><path fill="url(#lf)" d="M1 165C28 148 44 118 40 80C20 100 6 130 0 152Z"/>${head(i)}`;
+// Draw the bouquet at the real size of its box, so flower heads are never cropped
+function bouquet(){const el=$('#bouquet'),W=el.clientWidth,H=el.clientHeight,n=Math.max(7,Math.round(W/70)),tops=[.24,.06,.3,.1,.2,.04,.32];
+el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+el.innerHTML=Array.from({length:n},(_,i)=>{const top=8+H*tops[i%7],k=(H-top)/230;return `<g transform="translate(${W*(.07+.86*i/(n-1))} ${top+70*k}) scale(${k})"><g class="t" style="animation-delay:-${i%7}s">${tulip(i%3)}</g></g>`}).join('')}
+let bw=0,bh=0;new ResizeObserver(()=>{const el=$('#bouquet'),w=el.clientWidth,h=el.clientHeight;if(w!==bw||Math.abs(h-bh)>60){bw=w;bh=h;bouquet()}}).observe($('#bouquet'));
+X.timeline.forEach((e,i)=>$('.line').insertAdjacentHTML('beforeend',`<article class="ev"><svg viewBox="-36 -76 72 90">${head(i%2)}</svg><small>${e[0]}</small><h3>${e[1]}</h3><p>${e[2]}</p></article>`));
+const blank=i=>{const a=['#C75256','#5C6532','#D5C4A6','#B01523','#6A040F','#5C6532'][i%6];return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" width="400" height="500"><path fill="${a}" d="M0 0h80v100H0z"/><text x="40" y="53" text-anchor="middle" font-family="serif" font-style="italic" font-size="9" fill="#F6EFE2">your photo</text></svg>`)};
+let pick;X.photos.forEach((p,i)=>{const [cap,src]=Array.isArray(p)?p:[p,blank(i)],b=document.createElement('button');b.className='ph';b.innerHTML=`<img src="${src}" alt="${cap}"><span class="hand">${cap}</span>`;b.onclick=()=>{pick=b.firstChild;$('#file').click()};$('.track').append(b)});
+// Touch swiping is native; this adds click-and-drag for a mouse
+{const tr=$('.track');let x0=null,left=0,moved=false;
+tr.onpointerdown=e=>{moved=false;if(e.pointerType!=='mouse'||e.button)return;x0=e.clientX;left=tr.scrollLeft};
+addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moved=true;tr.classList.add('drag');tr.scrollLeft=left-dx}});
+addEventListener('pointerup',()=>{x0=null;tr.classList.remove('drag')});
+tr.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
+$('#file').onchange=e=>{const f=e.target.files[0];if(f)pick.src=URL.createObjectURL(f);e.target.value=''};
+$('.paper').innerHTML=X.letter.map(l=>`<p>${l}</p>`).join('');
+const heart='M0 12C-24-6-12-24 0-10C12-24 24-6 0 12Z',O='M0 105C-70 65-135 20-135-35C-135-80-100-105-65-105C-35-105-10-90 0-65C10-90 35-105 65-105C100-105 135-80 135-35C135 20 70 65 0 105Z';
+const layer=(dy,f)=>`<path transform="translate(150 ${130+dy}) scale(1 .66)" fill="${f}" d="${O}"/>`;
+let side='';for(let y=64;y>0;y-=2)side+=layer(y,y>60?'#c9b492':y>24&&y<40?'#B01523':'#e6d6b8');
+$('#cake').setAttribute('viewBox','0 0 300 310');
+$('#cake').innerHTML=`<path fill="#b7a382" d="M125 262h50l18 40h-86z"/><ellipse cx="150" cy="260" rx="146" ry="34" fill="#D5C4A6"/>${side}${layer(0,'#FBF5E9')}<g id="pipe"></g>`+[[75,103],[225,103],[92,148],[208,148],[150,168]].map(p=>`<g transform="translate(${p})"><g class="h" tabindex="0" role="button" aria-label="Open a note"><circle r="24" fill="transparent"/><path fill="url(#p0)" transform="scale(1.25)" d="${heart}"/></g></g>`).join('')+`<g id="candle" style="cursor:pointer" tabindex="0" role="button" aria-label="Blow out the candle"><circle cx="150" cy="70" r="36" fill="transparent"/><ellipse cx="150" cy="128" rx="9" ry="4" fill="#d9c9a8"/><path fill="#C75256" d="M145 70h10v58h-10z"/><path stroke="#F6EFE2" stroke-width="3" d="M145 88l10-7M145 104l10-7M145 120l10-7"/><path stroke="#333" stroke-width="1.5" d="M150 70v-6"/><path id="flame" fill="#ffc45c" d="M150 34Q166 58 150 68Q134 58 150 34"/></g>`;
+{const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',O);const L=q.getTotalLength();let d='';for(let i=0;i<44;i++){const a=q.getPointAtLength(L*i/44);d+=`<circle cx="${150+a.x*.93}" cy="${130+a.y*.66*.93}" r="7" fill="#fff" stroke="#d9c7a5"/>`}$('#pipe').innerHTML=d}
+const say=(el,t)=>{el.textContent=t;G&&!still&&G.fromTo(el,{y:25,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out'})};
+function petals(n){if(!G||still)return;while(n--){const p=document.createElement('i');p.className='fall';p.style.left=Math.random()*100+'%';document.body.append(p);G.to(p,{y:innerHeight+60,x:(Math.random()-.5)*160,rotation:Math.random()*720,duration:2.5+Math.random()*2.5,delay:Math.random(),ease:'sine.in',onComplete:()=>p.remove()})}}
+all('.h').forEach((h,i)=>h.onclick=()=>{all('.h').forEach(o=>o.classList.remove('on'));h.classList.add('on');say($('#msg'),X.notes[i%X.notes.length])});
+$('#candle').onclick=()=>{$('#flame').style.display='none';say($('#msg'),X.wish);petals(40)};
+all('.h,#candle').forEach(e=>e.onkeydown=k=>{if(k.key==='Enter')e.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
+let n=0;const spots=[50,26,74,14,86,38,62,8,92,32,68,44,56,20,80];
+function plant(x){const g=$('#garden'),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','-55 -75 110 245');s.style.left=(x??spots[n%spots.length])+'%';s.style.height=200+(n*37)%80+'px';s.innerHTML=tulip(n%3);g.append(s);G&&!still&&G.from(s,{scaleY:0,scaleX:.3,transformOrigin:'50% 100%',duration:1.1,ease:'back.out(1.5)'});$('#n').textContent=++n;if(n==8)say($('#gm'),'Looks like someone has a lot of love to give.')}
+$('#plant').onclick=()=>plant();$('#garden').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();plant(e.detail?Math.min(92,Math.max(8,(e.clientX-r.left)/r.width*100)):undefined)};
+all('.yes').forEach(b=>b.onclick=()=>{say($('#fm'),X.finalMessage);petals(70)});
+// Envelope reveal. Uses the browser's own animation engine, so it plays even if
+// the GSAP library fails to load or the device has "reduce motion" switched on.
+let opening=false;
+$('.note').textContent='Dear '+X.recipient+',';
+const move=(q,frames,duration,delay=0)=>$(q).animate(frames,{duration,delay,easing:'ease-in-out',fill:'forwards'}).finished;
+$('#go').onclick=async()=>{if(opening)return;opening=true;
+// on short screens, make room above the envelope for the rising letter
+const r=$('.env').getBoundingClientRect();if(r.top<r.height)scrollBy({top:r.bottom-innerHeight+8,behavior:'smooth'});
+move('#open>.hand',[{opacity:1},{opacity:0}],300);
+await move('.seal',[{scale:1},{scale:0}],350);
+await move('.fl',[{transform:'rotateX(0deg)'},{transform:'rotateX(180deg)'}],800);
+$('.fl').style.zIndex=0;
+await move('.note',[{translate:'0 0'},{translate:'0 -108%'}],1800,200);
+await new Promise(done=>setTimeout(done,500));
+openLetter()};
+$('#surpriseLetter').addEventListener('close',()=>{opening=false;$('.note').style.visibility=$('.fl').style.zIndex='';all('#open>.hand,.seal,.fl,.note').forEach(e=>e.getAnimations().forEach(x=>x.cancel()))});
+
+if(G&&!still){G.registerPlugin(ScrollTrigger);
+G.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+G.from('h1 span',{yPercent:80,opacity:0,rotation:8,stagger:.08,ease:'back.out(2)',scrollTrigger:{trigger:'#hero',start:'top 60%'}});
+G.to('#bouquet',{yPercent:25,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+all('h2').forEach(h=>G.from(h,{y:60,opacity:0,duration:1,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
+all('.ev').forEach(e=>G.from(e.querySelectorAll('small,h3,p'),{x:50,opacity:0,stagger:.1,duration:.7,scrollTrigger:{trigger:e,start:'top 75%'}}));
+all('.paper p').forEach(p=>G.from(p,{clipPath:'inset(0 100% 0 0)',ease:'none',scrollTrigger:{trigger:p,start:'top 92%',end:'top 58%',scrub:.4}}));
+}
+let cur=0;(function follow(){const l=$('.line'),r=l.getBoundingClientRect(),goal=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));cur+=(goal-cur)*(still?1:.14);$('#stem').style.transform=`scaleY(${cur})`;$('#tip').style.transform=`translateY(${cur*r.height}px)`;all('.ev').forEach(e=>e.classList.toggle('lit',cur*r.height>=e.offsetTop+10));requestAnimationFrame(follow)})();
+function party(){if(still)return;const d=$('#surpriseLetter'),W=innerWidth,H=innerHeight,col=['#D5C4A6','#C75256','#B01523','#5C6532','#F6EFE2'],R=Math.random;
+const add=(css,html,frames,o)=>{const e=document.createElement('i');e.className='pop';e.style.cssText=css;e.innerHTML=html;d.append(e);e.animate(frames,{fill:'both',...o}).onfinish=()=>e.remove()};
+for(let i=0;i<110;i++){const x=(R()-.5)*W*1.1,y=-R()*H*.55;add(`left:50%;top:60%;width:${6+R()*6}px;height:${10+R()*8}px;background:${col[i%5]}`,'',[{transform:'translate(0,0)'},{transform:`translate(${x*.8}px,${y}px) rotate(${R()*500}deg)`,offset:.35},{transform:`translate(${x}px,${H*.6}px) rotate(${R()*1200}deg)`}],{duration:2600+R()*1800,easing:'cubic-bezier(.2,.6,.5,1)'})}
+for(let i=0;i<10;i++)add(`left:${(i*37)%88}%;top:100%;width:54px;height:68px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff8,${col[1+i%3]} 45%)`,'<b style="position:absolute;left:50%;top:100%;width:1px;height:70px;background:#D5C4A6"></b>',[{transform:'translate(0,0) rotate(-6deg)'},{transform:`translate(${(R()-.5)*80}px,${-H-200}px) rotate(8deg)`}],{duration:4500+R()*3000,delay:R()*1200,easing:'ease-in'});
+for(let i=0;i<22;i++)add(`left:${R()*92}%;top:${R()*92}%;font-size:${20+R()*30}px;color:${col[1+i%2]}`,'♥',[{transform:'scale(0)',opacity:0},{transform:'scale(1.3)',opacity:1,offset:.3},{transform:'translateY(-60px) scale(.8)',opacity:0}],{duration:1800,delay:R()*2500})}
+function openLetter(){const d=$('#surpriseLetter'),sh=$('#sheet'),note=$('.note');
+$('#sheet h3').textContent='Dear '+X.recipient+',';$('#sheet div').innerHTML=X.openingNote.map((t,i)=>`<p style="animation-delay:${1+i*.9}s">${t}</p>`).join('');
+const from=note.getBoundingClientRect();d.showModal();sh.scrollTop=0;
+// start the big letter exactly where the small one is, so it reads as the same sheet of paper
+const to=sh.getBoundingClientRect(),k=from.width/to.width,cut=Math.max(0,to.height-from.height/k);
+note.style.visibility='hidden';
+d.animate([{backgroundColor:'#3d020800'},{backgroundColor:'#3d0208f2'}],{duration:800});
+sh.animate([{transformOrigin:'0 0',transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${k})`,clipPath:`inset(0 0 ${cut}px 0)`},{transformOrigin:'0 0',transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:1300,easing:'cubic-bezier(.65,0,.25,1)'}).onfinish=()=>d.open&&party()}
+$('#cont').onclick=()=>{$('#surpriseLetter').close();all('.pop').forEach(e=>e.remove());$('#hero').scrollIntoView({behavior:still?'auto':'smooth'})};
+let au,ac,tm,on=false,k=0;
+function note(){const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=[262,330,392,494,440,392,330,294][k++%8];v.gain.setValueAtTime(.07,t);v.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(v).connect(ac.destination);o.start();o.stop(t+1.8)}
+function synth(){ac=ac||new AudioContext();ac.resume();note();tm=setInterval(note,700)}
+$('#mus').onclick=()=>{on=!on;$('#mus').textContent=on?'Pause music':'Play music';clearInterval(tm);au?.pause();if(!on)return;if(X.musicUrl){au=au||new Audio(X.musicUrl);au.loop=true;au.play().catch(synth)}else synth()};
+$('#menu').onclick=()=>$('#menu').textContent=$('nav').classList.toggle('o')?'Close':'Menu';
+all('nav a').forEach(a=>a.onclick=()=>{$('nav').classList.remove('o');$('#menu').textContent='Menu'});
+all('.order').forEach(a=>{if(X.orderUrl){a.href=X.orderUrl;a.target='_blank';a.rel='noopener'}else{a.href='#';a.onclick=e=>{e.preventDefault();$('#st').textContent='Ordering link coming soon.';$('#st').scrollIntoView({block:'center'})}}});
+$('#share').onclick=async()=>{const url=X.shareUrl||location.href;try{if(navigator.share)await navigator.share({url});else{await navigator.clipboard.writeText(url);$('#st').textContent='Link copied.'}}catch(e){if(e.name!=='AbortError')$('#st').textContent='Copy this link: '+url}};
+</script></body></html>
