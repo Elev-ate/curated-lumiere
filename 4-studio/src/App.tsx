@@ -31,8 +31,16 @@ export default function App() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tier, clientText, audioBase64, mimeType: audio?.type }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Prompt generation failed.');
+      const rawResponse = await response.text();
+      let data: { prompt?: string; error?: string };
+      try {
+        data = JSON.parse(rawResponse);
+      } catch {
+        const detail = rawResponse.trim().replace(/\\s+/g, ' ').slice(0, 240);
+        throw new Error(`The server returned an unreadable response (HTTP ${response.status}). ${detail || 'No response body was provided.'}`);
+      }
+      if (!response.ok) throw new Error(data.error || `Prompt generation failed (HTTP ${response.status}).`);
+      if (typeof data.prompt !== 'string' || !data.prompt.trim()) throw new Error('The server response did not contain a generated prompt.');
       setPrompt(data.prompt);
     } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); }
     finally { setBusy(false); }
