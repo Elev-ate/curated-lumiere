@@ -24,7 +24,7 @@ SELECTED TIER: LUMIÈRE ${tier.toUpperCase()}
 CLIENT TEXT:
 ${clientText || '(No written message supplied; interpret the attached audio.)'}` }];
   if (audioBase64) {
-    if (typeof audioBase64 !== 'string' || audioBase64.length > 5_600_000 || typeof mimeType !== 'string' || !mimeType.startsWith('audio/')) return res.status(400).json({ error: 'Invalid or oversized audio input.' });
+    if (typeof audioBase64 !== 'string' || audioBase64.length > 4_200_000 || typeof mimeType !== 'string' || !mimeType.startsWith('audio/')) return res.status(400).json({ error: 'Invalid or oversized audio input.' });
     parts.push({ inline_data: { mime_type: mimeType, data: audioBase64 } });
   }
   try {
